@@ -1,0 +1,110 @@
+﻿<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>言途 AI · 企微监测 V0.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#192d46;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}header,.flex,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:12px 3%;background:white;border-bottom:1px solid #dee6ee}header b{font-size:17px}.end{margin-left:auto}small,footer,.dim{font-size:13px;color:#60738b}button,input,select{font:inherit;color:inherit;border:1px solid #d8e1ec;background:white;border-radius:7px;padding:7px 12px;min-width:0}button,select{cursor:pointer}button:hover,select:hover{background:#edf4ff;color:#1559cc}button:active{transform:translateY(1px)}.bare,nav button{border:0;background:none;color:#50647e}.blue,button.blue:hover{background:#2463de;color:white;border-color:#2463de}main{max-width:1110px;padding:0 22px;margin:26px auto}section,dialog{background:white;border:1px solid #dfe6ef;border-radius:14px;box-shadow:0 3px 10px #28457306;margin-bottom:16px;overflow:hidden}.hero{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;padding:26px 32px;gap:24px;background:linear-gradient(105deg,#eefaf7,white 46%)}.idle{background:linear-gradient(105deg,#fff7e8,white 46%)}h1,h2,p{margin:0}h1{font-size:27px}h2{font-size:17px}.radar{width:94px;color:#059975;margin-right:10px}.idle .radar{color:#bf8124}.account{padding:3px 0;background:transparent;border:0;font-weight:bold;font-size:16px}.line{height:9px;background:#e9eef6;border-radius:6px;position:relative;margin:19px 0 8px}.line i{position:absolute;background:#6698f9;height:100%;border-radius:5px}.line b{position:absolute;top:-6px;height:21px;border:2px solid white;width:7px;border-radius:5px;background:#143c78;box-shadow:0 0 3px #244c78;transform:translateX(-50%)}.scale{display:flex;justify-content:space-between;color:#647790;font-size:12px}.pad{padding:16px 22px}.clock{font-size:18px}.demo{background:#f9fbff}.demo p{margin-top:9px}.tag,em{font:normal 12px/1.6 "Microsoft YaHei",sans-serif;padding:4px 8px;border-radius:5px;color:#215fc6;background:#eaf2ff}.ok{color:#00795f;background:#e6f7f1}.warn{color:#995508;background:#fff3da}nav{gap:20px;padding:0 22px;border-bottom:1px solid #e8eef4}nav button{padding:14px 0;border-radius:0;font-weight:bold;border-bottom:3px solid transparent}nav .active{color:#205ed6;border-color:#205ed6}em{margin-left:5px}.row{display:grid;width:100%;grid-template-columns:1.2fr 1.9fr 1.25fr 1fr 1.3fr 16px;text-align:left;align-items:center;border:0;border-top:1px solid #edf0f5;padding:16px 22px;border-radius:0}.head{background:#f7f9fc;padding-block:9px}.row strong{font-weight:600}.row span:last-child{color:#7990ac;font-size:18px}.empty{text-align:center;padding:42px 15px}footer{text-align:center;padding-bottom:18px}dialog{width:min(460px,95vw);margin:auto;padding:22px;overflow:auto;max-height:92dvh}dialog::backdrop{background:#0e233f55}dialog p{margin:14px 0}dialog .flex{margin-bottom:10px}dt{color:#63758e}dl{display:grid;grid-template-columns:90px 1fr;gap:12px}dd{margin:0}input[type=time]{flex:1;padding:7px 3px}.actions button{flex:auto}#q{width:210px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:15px;padding:18px}.radar{width:74px}.row{grid-template-columns:1fr 1fr}.row>*:nth-child(even){text-align:right}.row strong{grid-area:1/1}.row span:nth-child(5){grid-area:1/2}.row span:last-child,.head,.wide{display:none}.row{font-size:13px;gap:5px;padding:13px}.row strong{font-size:14px}.row span:nth-child(3){text-align:right}.row span:nth-child(4){text-align:left;grid-area:3/1}.row span:first-child{grid-area:2/1}.pad{padding:13px}main{margin:12px auto;padding:0 10px}header,.flex{gap:6px}nav{gap:0;justify-content:space-between;padding:0 10px}nav button{font-size:13px}button,select{padding:8px}em{padding:2px 4px;margin-left:2px}#q{width:100%;order:3}.clock{font-size:16px}.demo button{flex:auto;font-size:13px}header b{font-size:15px}small,.dim,footer{font-size:12px}section{margin-bottom:11px}h1{font-size:23px}h2{font-size:16px}}
+@media(max-width:370px){nav button{font-size:12px}nav em{display:none}.radar{width:53px}.hero{padding:12px}header button{padding:5px}.row{grid-template-columns:1.2fr 1fr}}
+@media(max-width:860px){.row strong:nth-child(2){text-align:left}.row span:nth-child(5){text-align:right}.demo .end{flex:none}header .bare{font-size:12px}.hero{gap:8px}.row span:nth-child(4){grid-area:2/2;text-align:right}.row span:nth-child(3){grid-area:3/1/4/3;text-align:left;color:#697990;font-size:12px}.row{gap:2px}}@media(max-width:370px){header svg{display:none}}</style>
+<body><div id="app"></div><dialog id="box"></dialog>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>String(n).padStart(2,'0'),hm=t=>fmt(Math.floor(t%1440/60))+':'+fmt(t%60),date=t=>new Date(Date.UTC(2026,11,30+Math.floor(t/1440))).toISOString().slice(5,10),stamp=t=>date(t)+' '+hm(t),minutes=s=>+s.slice(0,2)*60 + +s.slice(3),btn=(s,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+s+'</button>',key='yt-demo-01-hours',names=['当班提醒','非工作时段积压','待人工核实'],acct=a=>a==='A'?'林悦 · 接待 A':a==='B'?'陈澄 · 接待 B':'账号待确认'
+let periods=[[540,1080]],t,a,fault,mode,tab,rows,external,notice,serial,gaps,draft,played
+try{periods=JSON.parse(localStorage.getItem(key))||periods}catch{}
+const shift=()=>periods.find(([x,y])=>x<=t%1440&&t%1440<y),live=()=>mode!==2&&!fault&&shift(),next=()=>shift()?.[1]??periods.find(p=>p[0]>t%1440)?.[0]??periods[0][0]+1440
+function add(name,code='',why='',kind='普通提醒',owner=a,when=t,cat=0,id='R'+fmt(++serial)){
+if(rows.some(r=>r.id===id))return
+rows.unshift({name,code,why,kind,owner,when,cat:why?2:cat,id,seen:t})
+}
+function reset(clear=true){
+if(clear){periods=[[540,1080]];try{localStorage.removeItem(key)}catch{}}
+a='A';fault='';mode=tab=serial=0;rows=[];external=[];gaps=[];played=new Set;notice='按模拟时间自动启停。选择「下班」后，可演示夜间来信与次日补查。'
+t=periods[0][0];let end=Math.min(t+78,periods[0][1]-1)
+for(let [n,c,k] of [['赵先生','C08'],['周女士','C32'],['王女士','C29'],['林先生','C03','免打扰'],['王女士','C17']]){t=Math.min(end,t+16);add(n,c,'',k)}
+t=end;add('合并提醒','','会话待确认','合并提醒');add('王女士','C17','','普通提醒','B');render()
+}
+function recover(){
+if(!live())return
+let count=0
+for(let e of external)if(e.a===a&&!e.done&&e.t<t){e.done=true;count++;add(e.unknown?'旧未读':'孙女士',e.unknown?'':'C68',e.unknown?'到达时段不明':'','离线补查',a,e.unknown?null:e.t,1)}
+for(let g of gaps)if(g.a===a&&!g.end&&g.start<t){g.end=t;notice='已恢复，补查可核实积压 '+count+' 条。请人工核对记录空档，补查范围待验证。';tab=count?1:2}
+}
+function pause(){if(!gaps.some(g=>g.a===a&&!g.end))gaps.push({a,start:t})}
+function advance(target){
+notice='模拟时间已更新，按当前时段判断运行状态。'
+while(t<target){
+let was=live();t++
+if(was&&!live()){pause();notice='已下班，停止监测。可模拟夜间来信，再到下一次上班。'}
+if(!was&&live())recover()
+if(live()&&t%1440===periods[0][0]+1&&!played.has(t)){played.add(t);add('许女士','C55');tab=0;notice='当班新提醒已独立入列，补查记录保留在积压与待核实列表。'}
+}render()
+}
+function go(i){
+let base=t-t%1440,x=periods[0][0],y=periods.at(-1)[1]
+let dest=[base+x-1,t+1,base+y,base+1200,base+1440+x,t+next()-t%1440][i]
+if(dest<=t)dest+=1440
+advance(dest)
+if(i===3)sample(0)
+}
+function sample(i){
+box.close()
+if(!live()){
+if(!shift()&&i===0){external.push({a,t},{a,t,unknown:true});pause();notice='仅在模拟企微端放入来信及旧未读。客户端未监测，恢复上班后补查。'}
+else notice='当前停止监测，未新增提醒。'
+return render()}
+tab=0;notice='已模拟一轮外部单聊提醒。'
+switch(i){
+case 0:add('许女士','C55');break
+case 1:for(let c of ['C17','C29'])add('王女士',c);break
+case 2:for(let j=0;j<2;j++)add('王女士','','会话待确认');tab=2;break
+case 3:add('林先生','C03','','免打扰');notice='免打扰已静默入列，无弹窗或声音。';break
+case 4:add('何女士','C21');notice='已排除群聊、内部单聊、系统通知及自己发出的消息，仅保留独立外部单聊。';break
+case 5:add('混合提醒','','类型待确认','混合提醒');tab=2;break
+case 6:add('身份隐藏','','账号待确认','未知','');tab=2;break
+case 7:add('王女士','C29','','延迟提醒','A');notice='已按原账号隔离延迟提醒。';break
+case 8:for(let j=0;j<2;j++)add('吴先生','C19','','相同摘要');break
+case 9:let r=rows.find(r=>r.owner===a&&r.code);if(!r){notice='没有可模拟冲突的已确认记录。';break} r.old=[r.name,r.code,r.cat,r.kind];Object.assign(r,{name:'身份隐藏',code:'',why:'归属冲突',cat:2,kind:'内容隐藏'});tab=2;notice='已撤下冲突归属，请在详情中核对。';break
+case 10:add('合并提醒','','会话待确认','合并提醒');tab=2
+}render()
+}
+function modal(title,html){box.innerHTML='<div class=flex><h2>'+title+'</h2>'+btn('关闭','box.close()','bare end')+'</div>'+html;box.showModal()}
+function scenes(){modal('模拟来信','<p>仅使用虚构数据。工作时段内可测试以下场景。</p><div class="flex actions">'+['外部单聊','同名 · 证据完整','同名 · 证据不足','免打扰','群聊与内部过滤','混合提醒','账号未知','A 的延迟提醒','相同摘要连发','归属冲突','合并提醒'].map((s,i)=>btn(s,'sample('+i+')')).join('')+'</div>')}
+function login(i){
+box.close();if(live()&&(i>1||a!=='AB'[i]))pause()
+if(i<2)a='AB'[i]
+fault=['','','企微未启动','企微未登录','账号状态不明'][i];tab=0;notice=fault?'请启动企微并登录，确认账号后恢复。':'已重新核对当前模拟账号。';recover();render()
+}
+function accounts(){modal('模拟企微状态','<div class="flex actions">'+[acct('A'),acct('B'),'企微未启动','企微未登录','账号状态不明'].map((s,i)=>btn(s,'login('+i+')')).join('')+'</div><small>切换后仅显示对应账号记录，未知账号仅展示脱敏提示。</small>')}
+function windowMode(m){box.close();if(m===2&&live())pause();mode=m;notice=m===1?'托盘内按时运行，可模拟来信后还原。':m===2?'已停止运行，重开后重新判断账号和工作时段。':'已重新判断时段和账号。';recover();render()}
+function quit(){modal('完全退出？','<p>退出后监测和定时唤醒均停止，工作时段设置保留。</p>'+btn('最小化到托盘','windowMode(1)')+' '+btn('确认退出','windowMode(2)','blue'))}
+function settings(init=true){
+if(init)draft=periods.map(p=>p.map(hm))
+modal('每日工作时段','<p class=dim>依次填写上班和下班时间。同日生效，时段之间需留出间隔。</p>'+draft.map((p,i)=>'<div class=flex>'+p.map((s,j)=>'<input aria-label="'+(j?'下班':'上班')+'" type=time value="'+s+'" onchange="draft['+i+']['+j+']=this.value">').join(' 至 ')+btn('移除','draft.splice('+i+',1);settings(false)','bare')+'</div>').join('')+btn('＋ 添加时段','draft.push([\'\',\'\']);settings(false)')+'<p id=error style="color:#b54220"></p>'+btn('保存并生效','save()','blue'))
+}
+function save(){
+let list=draft.map(p=>p.map(minutes)).sort((x,y)=>x[0]-y[0])
+if(!list.length||draft.flat().includes('')||list.some(([x,y],i)=>x>=y||i&&list[i-1][1]>=x))return $('error').textContent='请填写完整时段，上班须早于下班，时段不可重叠或相接。'
+let was=live();periods=list;if(was&&!live())pause();notice='工作时段已保存并生效。';try{localStorage.setItem(key,JSON.stringify(list))}catch{notice='浏览器限制存储，设置仅本次有效。'}box.close();recover();render()
+}
+function visible(i){return rows.filter(r=>(r.owner===a||!r.owner)&&r.cat===i&&(i||date(r.seen)===date(t)))}
+function titleOf(r){return r.name+(r.code?' · '+r.code:r.name==='王女士'?' · '+r.id:'')}
+function details(id){
+let r=visible(tab).find(e=>e.id===id);if(!r)return
+let why=r.why==='归属冲突'?'归属信息不一致，请在企微核对。':r.kind==='合并提醒'?'涉及会话及消息数未知，请到企微核对。':r.why?'无法确定对应会话或时段，请到企微核对。':'该提醒直接关联接待账号与唯一外部单聊标识。短码仅供显示。'
+modal(titleOf(r),'<p class="pad '+(r.why?'warn':'ok')+'">'+(r.why||'归属已确认')+' · '+why+'</p><dl>'+Object.entries({'提醒编号':r.id,'接待账号':acct(r.owner)+(r.owner?' / WX-'+r.owner:''),'会话类型':['混合提醒','未知','内容隐藏'].includes(r.kind)?'待确认':'外部单聊','会话标识':r.code?'EXT-'+r.owner+'-'+r.code:'待确认','来源':'模拟企微 · '+r.kind,'到达时间':r.when===null?'未知':stamp(r.when),'观测时间':stamp(r.seen),'内容状态':r.why?'隐藏或不可用':r.kind==='相同摘要'?'截断摘要「您好…」':'未获取正文','显示时延':'未验证'}).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>'+(r.old?btn('模拟唯一证据恢复','restoreRecord(\''+id+'\')','blue'):'')+'<small> 仅供核对，不自动绑定或回复。</small>')
+}
+function restoreRecord(id){let r=visible(tab).find(e=>e.id===id);[r.name,r.code,r.cat,r.kind]=r.old;delete r.old;r.why='';tab=r.cat;box.close();notice='唯一证据已恢复，沿用原提醒编号。';render()}
+function renderRows(){
+let arr=visible(tab).filter(r=>(titleOf(r)+r.id+r.kind+acct(r.owner)+(r.why||'归属已确认')).toLowerCase().includes($('q').value.trim().toLowerCase())&&(!$('filter').value||[r.kind,r.why].includes($('filter').value)))
+$('records').innerHTML=(tab===2?gaps.filter(g=>g.a===a&&g.end).reverse().map(g=>'<div class="pad warn">需人工核对 '+stamp(g.start)+' 至 '+stamp(g.end)+' 的记录空档，无法确认是否完整恢复。</div>').join(''):'')+(arr.length?'<div class="row head dim">观测时间<span>客户 / 会话</span><span>接待账号</span><span>提醒来源</span><span>归属状态</span></div>'+arr.map(r=>btn('<span>'+stamp(r.seen)+'</span><strong>'+titleOf(r)+'</strong><span>'+acct(r.owner)+'</span><span class=dim>'+r.kind+'</span><span><em class="'+(r.why?'warn':'ok')+'">'+(r.why||'归属已确认')+'</em></span><span>›</span>',"details('"+r.id+"')",'row')).join(''):'<div class="empty dim">'+(tab===1?'未找到匹配的已核实积压，请同时核对空档。':'未找到匹配提醒')+'</div>')
+}
+function refresh(){for(let r of visible(tab))add(r.name,r.code,r.why,r.kind,r.owner,r.when,r.cat,r.id);renderRows();$('msg').textContent='已重放当前分类的提醒编号，列表未重复新增。'}
+function render(){
+let on=live(),nextTime=next(),idle=!!fault||!on
+let top='<header><svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#2364df"/><path d="M7 9l9 10 9-10M16 18v7" fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round"/><circle cx="16" cy="9" r="2.4" fill="#83f1db"/></svg><b>言途 AI</b>企微监测 <small class=wide>V0.1</small><span class=tag>演示数据</span><div class=end></div>'+(mode===0?btn('最小化<span class=wide>到托盘</span>','windowMode(1)','bare')+btn('退出','quit()','bare'):btn(mode===1?'还原窗口':'重新启动','windowMode(0)','blue'))+'</header><main>'
+let hero='<section class="hero '+(idle?'idle':'')+'"><div class=flex><svg class=radar viewBox="0 0 100 100"><g stroke="currentColor" fill="none" opacity=".28"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="33"/><circle cx="50" cy="50" r="19"/><path d="M4 50H96M50 4V96"/></g><path d="M50 50V4A46 46 0 0 1 90 27Z" fill="currentColor" opacity=".16"/><path d="M50 50L90 27" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="50" cy="50" r="5"/><circle cx="28" cy="65" r="3"/><circle cx="65" cy="22" r="3"/></g></svg><div><small>当前企微账号</small><br>'+btn((fault?'账号不可用':acct(a))+' ﹀','accounts()','account')+'<h1 style="color:'+(idle?'#a5630e':'#008267')+'">'+(fault|| (on?'监测中':'非工作时段 · 待机'))+'</h1>'+(fault?btn('模拟恢复登录','login(a===\'A\'?0:1)'):'<small>外部客户单聊 · '+(on?'账号可用':'已停止监测')+'</small>')+'</div></div><div><div class=flex><h2>'+(nextTime>=1440?'明日 ':'今日 ')+hm(nextTime)+(shift()?' 下班停监':' 上班检查账号')+'</h2>'+btn('设置时段','settings()','end')+'</div><div class=line>'+periods.map(([x,y])=>'<i style="left:'+x/14.4+'%;width:'+(y-x)/14.4+'%"></i>').join('')+'<b style="left:'+t%1440/14.4+'%"></b></div><div class=scale>00:00<span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><small>每日工作时段　'+periods.map(p=>p.map(hm).join(' – ')).join('　')+'</small></div></section>'
+let clock='<section class="pad demo"><div class=flex><small>模拟时钟</small><b class=clock>'+stamp(t)+'</b>'+btn('重置','reset()','end bare')+'</div><div class=flex>'+['上班前 1 分','+1 分钟','下班','20:00 来信','次日上班','下一切换'].map((s,i)=>btn(s,'go('+i+')')).join('')+(mode===2?'':btn('模拟来信','scenes()','blue')+btn('账号状态','accounts()'))+'</div><p id=msg role=status class=dim>'+notice+'</p></section>'
+let records='<section><div class="pad flex"><h2>监测记录</h2><input id=q type=search class=end placeholder="搜索客户、短码或提醒编号" oninput="renderRows()"><select id=filter aria-label="筛选提醒" onchange="renderRows()"><option value="">全部类型</option>'+[...new Set(visible(tab).flatMap(r=>[r.kind,r.why]).filter(Boolean))].map(v=>'<option>'+v+'</option>').join('')+'</select>'+btn('刷新','refresh()')+'</div><nav>'+names.map((s,i)=>btn(s+'<em class="'+(i===2?'warn':'')+'">'+visible(i).length+'</em>','tab='+i+';render()',tab===i?'active':'')).join('')+'</nav><div id=records></div><div class="pad dim">仅统计提醒，单条可能包含多条消息。'+(tab===0?'当班仅显示今日记录。':tab===1?'点击查看实际到达时段，补查完整性待验证。':'空档单独列出，不计入提醒。')+'</div></section>'
+$('app').innerHTML=top+(mode?'<section class=empty><h2>'+(mode===2?'客户端已退出':'Windows 托盘 · '+(fault||(on?'监测中':'待机')) )+'</h2></section>':hero)+clock+(!mode&&!fault?records:'')+'<footer>离线原型 · 未连接企微或服务端　｜　正确归属目标 5 秒内，争取 3 秒 · 未实测</footer></main>'
+if($('records'))renderRows()
+}
+reset(false)
+</script></body></html>
